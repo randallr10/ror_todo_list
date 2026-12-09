@@ -2,6 +2,7 @@
 <html>
   <head>
     <title><%= content_for(:title) || "Ror Todo List" %></title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Ror Todo List">
@@ -24,8 +25,15 @@
   </head>
 
   <body>
-    <%= link_to "Home", "/pages/home" %>
-    <%= link_to "Tasks", "/tasks/index" %>
+    <nav class="navbar navbar-default">
+      <div class="navbar-header">
+        <span class="navbar-brand">To-Do List</span>
+      </div>
+      <ul class="nav navbar-nav">
+        <li><%= link_to "Home", "/pages/home" %></li>
+        <li><%= link_to "Tasks", "/tasks/index" %></li>
+      </ul>
+    </nav>
     <%= yield %>
   </body>
 </html>
