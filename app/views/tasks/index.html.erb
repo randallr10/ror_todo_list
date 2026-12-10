@@ -12,9 +12,15 @@
     <% @tasks.each do |t| %>
         <tr>
             <th scope="row"><%= t.id %></th>
-            <td><%= t.title %></td>
+            <td><%= link_to t.title, task_path(id: t.id) %></td>
             <td><%= t.description %></td>
-            <td><%= t.completed %></td>
+            <td>
+              <% if t.completed %>
+                <p>Complete</p>
+              <%else%>
+                <p>Incomplete</p>
+              <% end %>              
+            </td>
         </tr>
     <% end %>
   </tbody>
