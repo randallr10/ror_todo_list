@@ -11,4 +11,13 @@ class TasksController < ApplicationController
     def show
         @task = Task.find(params[:id])
     end
+
+    def new
+        @task = Task.new
+    end
+
+    def create
+        Task.create(title: params[:task][:title], description: params[:task][:description])
+        redirect_to tasks_path
+    end
 end
